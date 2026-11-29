@@ -1,0 +1,441 @@
+/* EcoSepara Bogotá: estilos compartidos por todas las páginas. */
+
+/* ---------- Variables de diseño ---------- */
+:root {
+  --verde-principal: #2e7d32;
+  --verde-oscuro: #1b5e20;
+  --verde-claro: #e8f5e9;
+  --fondo-claro: #f3f8f3;
+  --texto-gris: #37474f;
+  --texto-suave: #54636a;
+  --borde: #d5e3d6;
+  --blanco: #ffffff;
+  --bolsa-blanca: #ffffff;
+  --bolsa-negra: #212529;
+  --bolsa-verde: #2e7d32;
+  --foco: #0b4f9e;
+  --radio: 16px;
+  --fuente-titulos: "Poppins", system-ui, -apple-system, sans-serif;
+  --fuente-cuerpo: "Open Sans", Arial, Helvetica, sans-serif;
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fuente-cuerpo);
+  color: var(--texto-gris);
+  background-color: var(--fondo-claro);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+/* El atributo hidden debe ocultar incluso elementos con clases de Bootstrap. */
+[hidden] {
+  display: none !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--fuente-titulos);
+  color: var(--texto-gris);
+}
+
+p {
+  line-height: 1.7;
+}
+
+a {
+  color: var(--verde-oscuro);
+}
+
+a:hover {
+  color: var(--verde-principal);
+}
+
+/* Foco visible para teclado en toda la página. */
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.salto-contenido {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+}
+
+.salto-contenido:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 2000;
+  background: var(--blanco);
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+}
+
+.texto-suave {
+  color: var(--texto-suave);
+}
+
+.seccion-eco {
+  padding: 3rem 0;
+}
+
+.boton-eco {
+  --bs-btn-bg: var(--verde-principal);
+  --bs-btn-border-color: var(--verde-principal);
+  --bs-btn-hover-bg: var(--verde-oscuro);
+  --bs-btn-hover-border-color: var(--verde-oscuro);
+  --bs-btn-active-bg: var(--verde-oscuro);
+  --bs-btn-active-border-color: var(--verde-oscuro);
+}
+
+.boton-secundario-eco {
+  --bs-btn-color: var(--verde-oscuro);
+  --bs-btn-border-color: var(--verde-oscuro);
+  --bs-btn-hover-color: var(--blanco);
+  --bs-btn-hover-bg: var(--verde-oscuro);
+  --bs-btn-hover-border-color: var(--verde-oscuro);
+}
+
+/* ---------- Navbar ---------- */
+.navbar-eco {
+  background-color: var(--blanco);
+  border-bottom: 1px solid var(--borde);
+  box-shadow: 0 2px 10px rgba(27, 94, 32, 0.06);
+}
+
+.navbar-eco .navbar-brand {
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  color: var(--verde-oscuro);
+  font-size: 1.1rem;
+}
+
+.navbar-eco .nav-link {
+  color: var(--texto-gris);
+  border-radius: 8px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar-eco .nav-link:hover,
+.navbar-eco .nav-link.active {
+  color: var(--verde-oscuro);
+  background-color: var(--verde-claro);
+  font-weight: 600;
+}
+
+.navbar-eco .navbar-toggler {
+  border-color: var(--borde);
+}
+
+/* ---------- Hero y tarjetas ---------- */
+.hero-eco {
+  background: linear-gradient(180deg, var(--verde-claro) 0%, var(--fondo-claro) 100%);
+  border-bottom: 1px solid var(--borde);
+  padding: 3.5rem 0 3rem;
+}
+
+.etiqueta-superior {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--verde-oscuro);
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+}
+
+.tarjeta-eco {
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: 0 3px 12px rgba(27, 94, 32, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  height: 100%;
+}
+
+.tarjeta-eco:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(27, 94, 32, 0.12);
+}
+
+.tarjeta-eco .card-title {
+  font-size: 1.15rem;
+}
+
+/* ---------- Muestras de bolsa dibujadas con CSS ---------- */
+.bolsa-muestra {
+  position: relative;
+  width: 72px;
+  height: 82px;
+  border-radius: 10px 10px 14px 14px;
+  border: 3px solid currentColor;
+  background-color: var(--bolsa-blanca);
+  flex: none;
+}
+
+.bolsa-muestra::before {
+  content: "";
+  position: absolute;
+  top: -17px;
+  left: 50%;
+  width: 32px;
+  height: 18px;
+  transform: translateX(-50%);
+  border: 3px solid currentColor;
+  border-bottom: 0;
+  border-radius: 16px 16px 0 0;
+}
+
+.muestra-blanca {
+  color: var(--texto-gris);
+  background-color: var(--bolsa-blanca);
+}
+
+.muestra-negra {
+  color: var(--bolsa-negra);
+  background-color: var(--bolsa-negra);
+}
+
+.muestra-verde {
+  color: var(--verde-oscuro);
+  background-color: var(--bolsa-verde);
+}
+
+/* ---------- Etiquetas de bolsa (texto + color) ---------- */
+.etiqueta-bolsa {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.etiqueta-blanca {
+  background-color: var(--bolsa-blanca);
+  border-color: #7d8c86;
+  color: #263238;
+}
+
+.etiqueta-negra {
+  background-color: var(--bolsa-negra);
+  color: var(--blanco);
+}
+
+.etiqueta-verde {
+  background-color: var(--bolsa-verde);
+  color: var(--blanco);
+}
+
+.punto-bolsa {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid #7d8c86;
+  background-color: var(--bolsa-blanca);
+  flex: none;
+}
+
+.punto-negra {
+  background-color: var(--bolsa-negra);
+  border-color: var(--bolsa-negra);
+}
+
+.punto-verde {
+  background-color: var(--bolsa-verde);
+  border-color: var(--bolsa-verde);
+}
+
+/* ---------- Bloques de contenido ---------- */
+.bloque-eco {
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 1.5rem;
+  height: 100%;
+}
+
+.lista-eco li {
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--borde);
+}
+
+.lista-eco li:last-child {
+  border-bottom: 0;
+}
+
+.icono-si {
+  color: var(--verde-oscuro);
+}
+
+.icono-no {
+  color: #a61b1b;
+}
+
+.consejo-eco {
+  background-color: var(--verde-claro);
+  border: 1px solid var(--borde);
+  border-left: 4px solid var(--verde-principal);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+}
+
+.marcador {
+  background-color: #fff3cd;
+  border: 1px dashed #9a6b00;
+  border-radius: 6px;
+  padding: 0.1rem 0.35rem;
+  color: #5c4100;
+}
+
+/* ---------- Buscador ---------- */
+.resultado-eco {
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-left: 5px solid var(--borde);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.resultado-eco:hover {
+  box-shadow: 0 4px 12px rgba(27, 94, 32, 0.1);
+}
+
+.resultado-blanca {
+  border-left-color: #7d8c86;
+}
+
+.resultado-negra {
+  border-left-color: var(--bolsa-negra);
+}
+
+.resultado-verde {
+  border-left-color: var(--bolsa-verde);
+}
+
+.sin-resultados {
+  background-color: var(--blanco);
+  border: 1px dashed var(--borde);
+  border-radius: 12px;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+/* ---------- Quiz ---------- */
+.progress-bar {
+  background-color: var(--verde-principal);
+}
+
+.opcion-quiz {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.opcion-quiz:hover {
+  background-color: var(--verde-claro);
+  border-color: var(--verde-principal);
+}
+
+.opcion-quiz:focus-within {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.opcion-quiz input {
+  margin-top: 0.25rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--verde-principal);
+  flex: none;
+}
+
+.feedback-quiz {
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  border: 1px solid transparent;
+}
+
+.feedback-correcto {
+  background-color: #e6f4ea;
+  border-color: #79b98a;
+  color: #17451f;
+}
+
+.feedback-incorrecto {
+  background-color: #fdecea;
+  border-color: #e0a19b;
+  color: #6d1c16;
+}
+
+/* ---------- Footer ---------- */
+.pie-eco {
+  background-color: #1b3a28;
+  color: #e8f5e9;
+  padding: 2.5rem 0 1.25rem;
+}
+
+.pie-eco h2 {
+  color: var(--blanco);
+  font-size: 1.05rem;
+}
+
+.pie-eco p,
+.pie-eco li {
+  color: #d5e8d8;
+}
+
+.pie-eco a {
+  color: #e8f5e9;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pie-eco a:hover {
+  color: var(--blanco);
+}
+
+.pie-eco :focus-visible {
+  outline-color: var(--blanco);
+}
+
+.pie-eco .marcador {
+  color: #4a3200;
+}
+
+/* ---------- Movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+
+  .tarjeta-eco:hover {
+    transform: none;
+  }
+}

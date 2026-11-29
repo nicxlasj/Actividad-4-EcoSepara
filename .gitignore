@@ -1,0 +1,12 @@
+# Archivos generados por el sistema
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Este proyecto no usa dependencias ni compilación
+node_modules/
+dist/
