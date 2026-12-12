@@ -72,6 +72,43 @@ const preguntasQuiz = [
       { texto: "Bolsa blanca", correcta: false }
     ],
     explicacion: "Los pañales usados son residuos no aprovechables: van en la bolsa negra."
+  },
+  {
+    pregunta: "Un frasco de vidrio vacío, enjuagado y seco debe ir en la…",
+    opciones: [
+      { texto: "Bolsa blanca", correcta: true },
+      { texto: "Bolsa negra", correcta: false },
+      { texto: "Bolsa verde", correcta: false }
+    ],
+    explicacion: "El vidrio limpio y seco es un material aprovechable: va en la bolsa blanca."
+  },
+  {
+    pregunta: "¿Qué bolsa corresponde a una caja de pizza con grasa?",
+    opciones: [
+      { texto: "Bolsa blanca", correcta: false },
+      { texto: "Bolsa verde", correcta: false },
+      { texto: "Bolsa negra", correcta: true }
+    ],
+    // VERIFICAR: si la caja tiene partes limpias, algunas guías locales recomiendan separar la parte limpia para la bolsa blanca y desechar la grasosa en la negra.
+    explicacion: "Cuando el cartón está manchado con grasa o comida pierde su aprovechamiento; en ese caso va en la bolsa negra."
+  },
+  {
+    pregunta: "Las hojas secas y los recortes de jardín van en la…",
+    opciones: [
+      { texto: "Bolsa verde", correcta: true },
+      { texto: "Bolsa negra", correcta: false },
+      { texto: "Bolsa blanca", correcta: false }
+    ],
+    explicacion: "Los residuos de jardín son orgánicos aprovechables y se depositan en la bolsa verde."
+  },
+  {
+    pregunta: "Un envase de plástico con restos de comida que no se pueden limpiar debe ir en la…",
+    opciones: [
+      { texto: "Bolsa blanca", correcta: false },
+      { texto: "Bolsa negra", correcta: true },
+      { texto: "Bolsa verde", correcta: false }
+    ],
+    explicacion: "Los aprovechables deben estar limpios y secos. Si el envase no se puede limpiar, debe disponerse en la bolsa negra."
   }
 ];
 
