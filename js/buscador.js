@@ -54,6 +54,9 @@ const campoBusqueda = document.querySelector("#busqueda");
 const contenedorResultados = document.querySelector("#resultados");
 const mensajeContador = document.querySelector("#contador");
 const mensajeSinResultados = document.querySelector("#sinResultados");
+const botonesFiltro = document.querySelectorAll(".btn-filtro");
+
+let filtroActivo = "todas";
 
 // Quita tildes y convierte a minúsculas para buscar sin depender de la escritura.
 function normalizar(texto) {
@@ -88,20 +91,38 @@ function crearResultado(residuo) {
 function mostrarResultados() {
   const termino = normalizar(campoBusqueda.value.trim());
   const coincidencias = residuos.filter(function (residuo) {
-    return normalizar(residuo.nombre).includes(termino);
+    const coincideTexto = normalizar(residuo.nombre).includes(termino);
+    const coincideBolsa = filtroActivo === "todas" || residuo.bolsa === filtroActivo;
+    return coincideTexto && coincideBolsa;
   });
 
   contenedorResultados.replaceChildren();
-  mensajeContador.textContent = termino === ""
-    ? `Mostrando los ${residuos.length} residuos del listado.`
-    : `${coincidencias.length} ${coincidencias.length === 1 ? "residuo encontrado" : "residuos encontrados"}.`;
 
-  mensajeSinResultados.hidden = coincidencias.length > 0;
+  const total = coincidencias.length;
+  mensajeContador.textContent = `Mostrando ${total} ${total === 1 ? "residuo" : "residuos"}.`;
+
+  mensajeSinResultados.hidden = total > 0;
 
   coincidencias.forEach(function (residuo) {
     contenedorResultados.append(crearResultado(residuo));
   });
 }
+
+function activarFiltro(boton) {
+  filtroActivo = boton.dataset.filtro;
+  botonesFiltro.forEach(function (item) {
+    const esActivo = item === boton;
+    item.classList.toggle("active", esActivo);
+    item.setAttribute("aria-pressed", String(esActivo));
+  });
+  mostrarResultados();
+}
+
+botonesFiltro.forEach(function (boton) {
+  boton.addEventListener("click", function () {
+    activarFiltro(boton);
+  });
+});
 
 campoBusqueda.addEventListener("input", mostrarResultados);
 mostrarResultados();

@@ -59,11 +59,14 @@
           <p id="ayudaBusqueda" class="form-text mt-2 mb-0">Puedes escribir una palabra completa o una parte, con o sin tildes.</p>
         </div>
 
-        <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-          <span class="small texto-suave me-1">Referencia:</span>
-          <span class="etiqueta-bolsa etiqueta-blanca"><span class="punto-bolsa" aria-hidden="true"></span>Bolsa blanca</span>
-          <span class="etiqueta-bolsa etiqueta-verde"><span class="punto-bolsa punto-verde" aria-hidden="true"></span>Bolsa verde</span>
-          <span class="etiqueta-bolsa etiqueta-negra"><span class="punto-bolsa punto-negra" aria-hidden="true"></span>Bolsa negra</span>
+        <div class="mb-3">
+          <p class="fw-semibold mb-2" id="etiquetaFiltro">Filtrar por bolsa</p>
+          <div class="d-flex flex-wrap gap-2" role="group" aria-labelledby="etiquetaFiltro">
+            <button type="button" class="btn btn-filtro active" data-filtro="todas" aria-pressed="true">Todas</button>
+            <button type="button" class="btn btn-filtro" data-filtro="blanca" aria-pressed="false"><span class="punto-bolsa" aria-hidden="true"></span>Blanca</button>
+            <button type="button" class="btn btn-filtro" data-filtro="negra" aria-pressed="false"><span class="punto-bolsa punto-negra" aria-hidden="true"></span>Negra</button>
+            <button type="button" class="btn btn-filtro" data-filtro="verde" aria-pressed="false"><span class="punto-bolsa punto-verde" aria-hidden="true"></span>Verde</button>
+          </div>
         </div>
 
         <p id="contador" class="small texto-suave mb-2" role="status" aria-live="polite"></p>

@@ -304,6 +304,34 @@ a:hover {
 }
 
 /* ---------- Buscador ---------- */
+.btn-filtro {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid var(--borde);
+  background-color: var(--blanco);
+  color: var(--texto-gris);
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  font-weight: 600;
+}
+
+.btn-filtro:hover {
+  background-color: var(--verde-claro);
+  border-color: var(--verde-principal);
+  color: var(--verde-oscuro);
+}
+
+.btn-filtro.active {
+  background-color: var(--verde-oscuro);
+  border-color: var(--verde-oscuro);
+  color: var(--blanco);
+}
+
+.btn-filtro.active .punto-bolsa {
+  border-color: #d5e8d8;
+}
+
 .resultado-eco {
   background-color: var(--blanco);
   border: 1px solid var(--borde);
