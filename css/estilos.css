@@ -365,6 +365,33 @@ a:hover {
   text-align: center;
 }
 
+/* ---------- Acordeón (preguntas frecuentes) ---------- */
+.accordion-eco .accordion-item {
+  border: 1px solid var(--borde);
+  border-radius: 12px !important;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.accordion-eco .accordion-button {
+  font-family: var(--fuente-cuerpo);
+  font-weight: 600;
+  color: var(--texto-gris);
+  background-color: var(--blanco);
+  box-shadow: none;
+}
+
+.accordion-eco .accordion-button:not(.collapsed) {
+  color: var(--verde-oscuro);
+  background-color: var(--verde-claro);
+}
+
+.accordion-eco .accordion-button:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
 /* ---------- Quiz ---------- */
 .progress-bar {
   background-color: var(--verde-principal);
