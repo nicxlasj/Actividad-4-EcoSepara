@@ -65,19 +65,31 @@ a:hover {
   outline-offset: 2px;
 }
 
+/* Evita doble indicador cuando Bootstrap agrega box-shadow. */
+.btn:focus-visible,
+.form-control:focus-visible,
+.nav-link:focus-visible,
+.accordion-button:focus-visible,
+.navbar-toggler:focus-visible {
+  box-shadow: none;
+}
+
 .salto-contenido {
   position: absolute;
   left: -9999px;
-  top: 0;
-}
-
-.salto-contenido:focus {
-  left: 1rem;
-  top: 1rem;
+  top: 0.75rem;
   z-index: 2000;
   background: var(--blanco);
-  padding: 0.6rem 1rem;
+  color: var(--verde-oscuro);
+  padding: 0.75rem 1rem;
   border-radius: 8px;
+  border: 2px solid var(--verde-oscuro);
+  font-weight: 600;
+}
+
+.salto-contenido:focus,
+.salto-contenido:focus-visible {
+  left: 0.75rem;
 }
 
 .texto-suave {
@@ -417,6 +429,10 @@ a:hover {
 .opcion-quiz:focus-within {
   outline: 3px solid var(--foco);
   outline-offset: 2px;
+}
+
+#busqueda:focus {
+  border-color: var(--verde-principal);
 }
 
 .opcion-quiz input {
